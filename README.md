@@ -18,18 +18,6 @@ By combining 24 months of public Danish Maritime Authority (DMA) AIS telemetry w
 
 ---
 
-## Key Visuals
-
-### 1. Skagen Anchorage Collapse
-![Skagen Enforcement Collapse](figures/fig1_skagen_enforcement.png)
-
-### 2. Persistent Pilotage Refusal & the Russian-Flag Paradox
-![Great Belt Pilotage Architecture](figures/fig2_pilotage_architecture.png)
-
-*(Supplementary monthly bunkering and quarterly pilotage time-series charts are stored in `figures/fig3_event_study_24m.png`.)*
-
----
-
 ## Methodology & Architecture
 
 1. **Watchlist Linkage (`src/01_build_watchlist.py`):** Parses public OpenSanctions bulk vessel records (`opensanctions_vessels.csv`, snapshot **2026-11-19**) into IMO-keyed (`9,492` IMOs; `2,139` sanctioned/known shadow across U.S. OFAC, EU, UK FCDO, Canada, Switzerland, and Ukraine GUR feeds) and MMSI-fallback Parquet tables. Watchlist membership is held fixed as a retrospective cohort to prevent post-treatment sample switching, though this pools pre- and mid-window designation dates (see *Robustness, Sensitivity & Limitations* below).
